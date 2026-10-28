@@ -39,6 +39,10 @@ pi-session-manager/
 **/node_modules/
 agent/litellm-mcp-pauses/
 agent/web-search-cache/
+agent/pi-web-access/
 
 # Editor swap files
 *.swp
+
+# Local Only Extensions
+agent/extensions/hide-amazon-bedrock.ts
