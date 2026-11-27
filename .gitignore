@@ -1,6 +1,7 @@
 # API keys and credentials
 agent/auth.json
 
+# Machine-specific settings and state (use settings.json.example as template)
 agent/settings.json
 agent/trust.json
 agent/models-store.json
@@ -20,32 +21,31 @@ agent/bin/
 # Extension/npm dependencies (installed on each machine)
 agent/node_modules/
 agent/npm/
+agent/package.json
 agent/bun.lock
+bun.lock
+**/node_modules/
 
 # Compiled extensions (auto-generated)
 agent/extensions/**/*.js
 
-agent/litellm-models.json
-
+# Temporary / auto-generated local state
 agent/tmp/
+agent/litellm-mcp-pauses/
+agent/web-search-cache/
+agent/pi-web-access/
+agent/exa-mcp-cache
 
 # Subagent runtime artifacts
 .pi-subagents/
 agent/run-history.jsonl
 agent/pi-subagents/
 
-# Auto-generated local state
-agent/models-store.json
+# Pi session manager (machine-specific, contains auth tokens)
 pi-session-manager/
-**/node_modules/
-agent/litellm-mcp-pauses/
-agent/web-search-cache/
-agent/pi-web-access/
-bun.lock
-agent/package.json
 
 # Editor swap files
 *.swp
 
-# Local Only Extensions
+# Local only extensions (not synced across machines)
 agent/extensions/hide-amazon-bedrock.ts

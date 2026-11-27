@@ -5,45 +5,41 @@
 // Machine-specific values — change per machine
 //   Job (GitHub Copilot):  "defaultProvider": "openai-codex", "defaultModel": "gpt-5"
 //   Job (OpenAI API):      "defaultProvider": "openai",         "defaultModel": "gpt-5"
-//   Home (LiteLLM):        "defaultProvider": "litellm",        "defaultModel": "qwen3.6-35b-normal-vram10"
+//   Home (LiteLLM):        "defaultProvider": "litellm",        "defaultModel": "deepseek-v4-flash"
 
 {
   "defaultProvider": "litellm",
-  "defaultModel": "qwen3.6-35b-normal-vram10",
+  "defaultModel": "deepseek-v4-flash",
 
   // Shared — same on every machine
-  "lastChangelogVersion": "0.80.3",
+  "lastChangelogVersion": "1.6.1",
   "retry": {
-    "enabled": true
+    "enabled": false
   },
   "packages": [
     "npm:@plannotator/pi-extension",
     "npm:pi-web-access",
     "npm:pi-provider-litellm",
-    "npm:pi-subagents"
+    "npm:pi-subagents",
+    "npm:pi-memory",
+    "npm:@juicesharp/rpiv-ask-user-question"
   ],
   "defaultThinkingLevel": "high",
   "theme": "dark",
+  "compaction": {
+    "enabled": true
+  },
+  "pendantSubagents": {
+    "delegation": "automatic"
+  },
+  "defaultTools": [
+    "+codemode"
+  ],
+  "pendantBackgroundTerminals": true,
 
-  // Subagent model configuration
+  // Subagent model configuration — keep in sync with defaultModel
   "subagents": {
-    "defaultModel": "qwen3.6-35b-normal-vram10",
-    "agentOverrides": {
-      "reviewer": {
-        "model": "anthropic/claude-sonnet-4"
-      },
-      "planner": {
-        "model": "anthropic/claude-sonnet-4"
-      },
-      "scout": {
-        "model": "anthropic/claude-sonnet-4"
-      },
-      "worker": {
-        "model": "anthropic/claude-sonnet-4"
-      },
-      "oracle": {
-        "model": "anthropic/claude-sonnet-4"
-      }
-    }
+    "defaultModel": "deepseek-v4-flash",
+    "agentOverrides": {}
   }
 }
