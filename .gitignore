@@ -43,6 +43,10 @@ agent/pi-subagents/
 
 # Pi session manager (machine-specific, contains auth tokens)
 pi-session-manager/
+**/node_modules/
+agent/litellm-mcp-pauses/
+agent/pi-web-access/
+agent/web-search-cache/
 
 # Editor swap files
 *.swp
